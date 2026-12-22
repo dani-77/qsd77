@@ -85,7 +85,7 @@ qsd77 wallpaper -c quickshell-d77
 
 ### Hypocrisy
 
-[Hypocrisy](https://github.com/dani-77/hypocrisy) is a shell for X11 that doesn't use
+[Hypocrisy](https://github.com/dani-77/hypocrisy) is a shell for X11, and Wayland from 0.2.0, that doesn't use
 Quickshell, but qsd77 talks to it all the same with `-c hypocrisy`:
 
 ```sh

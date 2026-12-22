@@ -31,7 +31,12 @@ func hypocrisyCommand(call []string) ([]string, error) {
 	switch call[0] {
 	case "lockscreen":
 		// Its session menu locks with Amorphis too.
-		return []string{"amorphis", "--backend", "x11"}, nil
+		// The same test Hypocrisy uses to choose between them.
+		backend := "x11"
+		if os.Getenv("WAYLAND_DISPLAY") != "" {
+			backend = "wayland"
+		}
+		return []string{"amorphis", "--backend", backend}, nil
 	case "ollamachat":
 		return nil, errors.New("Hypocrisy has no AI chat")
 	}

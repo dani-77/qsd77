@@ -71,7 +71,7 @@ its code. These names are translated; anything else is passed on as it is:
 
 | qsd77 | runs |
 |---|---|
-| `locker` | `amorphis --backend x11` |
+| `locker` | `amorphis --backend x11`, or `wayland` with `WAYLAND_DISPLAY` set |
 | `ollama` | nothing: it fails, as there is no AI chat |
 | `ipc call osd volumeUp`, `volumeDown`, `volumeMuteToggle`, `showVolume` | `hypocrisy volume up`, `down`, `mute`, `show` |
 | `ipc call osd brightnessUp`, `brightnessDown`, `showBrightness` | `hypocrisy brightness up`, `down`, `show` |

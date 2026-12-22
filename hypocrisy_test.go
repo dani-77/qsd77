@@ -6,7 +6,16 @@ import (
 	"testing"
 )
 
+func TestHypocrisyLockOnWayland(t *testing.T) {
+	t.Setenv("WAYLAND_DISPLAY", "wayland-1")
+	got, err := hypocrisyCommand([]string{"lockscreen", "lock"})
+	if want := []string{"amorphis", "--backend", "wayland"}; err != nil || !slices.Equal(got, want) {
+		t.Errorf("got %v, %v; want %v", got, err, want)
+	}
+}
+
 func TestHypocrisyCommand(t *testing.T) {
+	t.Setenv("WAYLAND_DISPLAY", "")
 	for call, want := range map[string]string{
 		"launcher toggle":          "hypocrisy launcher toggle",
 		"lockscreen lock":          "amorphis --backend x11",
