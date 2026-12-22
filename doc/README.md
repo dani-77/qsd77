@@ -64,6 +64,19 @@ config (defaults to `utumno`):
 qsd77 launcher -c quickshell-d77
 ```
 
+### Hypocrisy
+
+`-c hypocrisy` runs `hypocrisy TARGET ACTION` instead of `qs ipc call`, and exits with
+its code. These names are translated; anything else is passed on as it is:
+
+| qsd77 | runs |
+|---|---|
+| `locker` | `amorphis --backend x11` |
+| `ollama` | nothing: it fails, as there is no AI chat |
+| `ipc call osd volumeUp`, `volumeDown`, `volumeMuteToggle`, `showVolume` | `hypocrisy volume up`, `down`, `mute`, `show` |
+| `ipc call osd brightnessUp`, `brightnessDown`, `showBrightness` | `hypocrisy brightness up`, `down`, `show` |
+| `ipc call musicpicker toggle`, `open`, `close` | `hypocrisy music toggle`, `open`, `close` |
+
 ### Raw IPC passthrough
 
 For any IPC target/action not wrapped by a named command, use `ipc call`

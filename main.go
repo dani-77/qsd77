@@ -34,6 +34,15 @@ func runQuickshell(args []string) {
 	fmt.Print(string(saida))
 }
 
+// callShell sends an IPC call to the shell chosen with -c.
+func callShell(call []string) {
+	if config == hypocrisy {
+		callHypocrisy(call)
+		return
+	}
+	runQuickshell(append([]string{"ipc", "call"}, call...))
+}
+
 func launchQuickshell(cfg string) {
 	cmd := exec.Command("qs", "-c", cfg)
 	cmd.Env = quickshellEnv()
@@ -49,16 +58,16 @@ func launchQuickshell(cfg string) {
 func main() {
 	var rootCmd = &cobra.Command{
 		Use:   "qsd77",
-		Short: "qsd77, a bridge to Utumno (and other Quickshell configs)",
+		Short: "qsd77, a bridge to Utumno (and other Quickshell configs, and Hypocrisy)",
 	}
 
-	rootCmd.PersistentFlags().StringVarP(&config, "config", "c", "utumno", "quickshell shell/config name (e.g. utumno, quickshell-d77)")
+	rootCmd.PersistentFlags().StringVarP(&config, "config", "c", "utumno", "quickshell shell/config name (e.g. utumno, atg), or hypocrisy")
 
 	var launcherCmd = &cobra.Command{
 		Use:   "launcher",
 		Short: "toggle launcher",
 		Run: func(cmd *cobra.Command, args []string) {
-			runQuickshell([]string{"ipc", "call", "launcher", "toggle"})
+			callShell([]string{"launcher", "toggle"})
 		},
 	}
 
@@ -66,7 +75,7 @@ func main() {
 		Use:   "locker",
 		Short: "lock screen",
 		Run: func(cmd *cobra.Command, args []string) {
-			runQuickshell([]string{"ipc", "call", "lockscreen", "lock"})
+			callShell([]string{"lockscreen", "lock"})
 		},
 	}
 
@@ -74,7 +83,7 @@ func main() {
 		Use:   "session",
 		Short: "toggle session menu",
 		Run: func(cmd *cobra.Command, args []string) {
-			runQuickshell([]string{"ipc", "call", "session", "toggle"})
+			callShell([]string{"session", "toggle"})
 		},
 	}
 
@@ -82,7 +91,7 @@ func main() {
 		Use:   "wallpaper",
 		Short: "toggle wallpaper menu",
 		Run: func(cmd *cobra.Command, args []string) {
-			runQuickshell([]string{"ipc", "call", "wallpaper", "toggle"})
+			callShell([]string{"wallpaper", "toggle"})
 		},
 	}
 
@@ -90,7 +99,7 @@ func main() {
 		Use:   "dashboard",
 		Short: "toggle dashboard",
 		Run: func(cmd *cobra.Command, args []string) {
-			runQuickshell([]string{"ipc", "call", "dashboard", "toggle"})
+			callShell([]string{"dashboard", "toggle"})
 		},
 	}
 
@@ -98,18 +107,22 @@ func main() {
 		Use:   "ollama",
 		Short: "toggle ollama chat popup",
 		Run: func(cmd *cobra.Command, args []string) {
-			runQuickshell([]string{"ipc", "call", "ollamachat", "toggle"})
+			callShell([]string{"ollamachat", "toggle"})
 		},
 	}
 
 	var runCmd = &cobra.Command{
 		Use:   "run [config]",
-		Short: "launch a quickshell config (defaults to -c/--config, e.g. utumno)",
+		Short: "launch a quickshell config, or hypocrisy (defaults to -c/--config, e.g. utumno)",
 		Args:  cobra.MaximumNArgs(1),
 		Run: func(cmd *cobra.Command, args []string) {
 			cfg := config
 			if len(args) > 0 {
 				cfg = args[0]
+			}
+			if cfg == hypocrisy {
+				runAttached([]string{hypocrisy})
+				return
 			}
 			launchQuickshell(cfg)
 		},
@@ -122,10 +135,10 @@ func main() {
 
 	var ipcCallCmd = &cobra.Command{
 		Use:   "call <target> <action> [args...]",
-		Short: "call any quickshell IPC target/action directly",
+		Short: "call any IPC target/action of the shell directly",
 		Args:  cobra.MinimumNArgs(2),
 		Run: func(cmd *cobra.Command, args []string) {
-			runQuickshell(append([]string{"ipc", "call"}, args...))
+			callShell(args)
 		},
 	}
 

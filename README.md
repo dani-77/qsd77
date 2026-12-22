@@ -83,6 +83,21 @@ qsd77 launcher -c quickshell-d77
 qsd77 wallpaper -c quickshell-d77
 ```
 
+### Hypocrisy
+
+[Hypocrisy](https://github.com/dani-77/hypocrisy) is a shell for X11 that doesn't use
+Quickshell, but qsd77 talks to it all the same with `-c hypocrisy`:
+
+```sh
+qsd77 launcher -c hypocrisy
+qsd77 ipc call osd volumeUp -c hypocrisy   # same as: hypocrisy volume up
+qsd77 run -c hypocrisy
+```
+
+`locker` locks with [Amorphis](https://github.com/dani-77/amorphis), and there is no
+`ollama`. Coming from [ATG](https://github.com/d77void/ATG), its volume, brightness and
+music picker calls keep their names, so in your key bindings only `atg` changes.
+
 ### Launching a shell directly
 
 `qsd77 run` starts a Quickshell config directly, instead of talking to one that's
